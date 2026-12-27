@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="stylesheet" href="style.css?v=8" />
 </head>
 <body class="is-loading">
 
@@ -281,11 +281,18 @@
       </div>
     </section>
 
-    <!-- ============ TESTIMONIALS (hidden until real quotes are added in site.js) ============ -->
-    <section class="quotes" hidden>
-      <p class="eyebrow">Kind words</p>
-      <h2 class="section-heading">THEY SAID IT, NOT US</h2>
-      <div class="quotes-list"></div>
+    <!-- ============ TESTIMONIALS (stacking cards; quotes live in site.js) ============ -->
+    <section class="quotes" id="testimonials" hidden>
+      <div class="projects-header">
+        <p class="projects-eyebrow">KIND WORDS</p>
+        <div class="projects-heading-wrap"><h2 class="projects-heading">THEY SAID IT,<br/>NOT US</h2></div>
+      </div>
+      <div class="quotes-pin">
+        <div class="quotes-panel">
+          <div class="quotes-list"></div>
+          <div class="quotes-dots" aria-hidden="true"></div>
+        </div>
+      </div>
     </section>
 
     <!-- ============ FAQ ============ -->
@@ -330,7 +337,7 @@
   <script src="assets/walkers-data.js"></script>
   <script src="assets/cats-data.js"></script>
   <script src="walkers.js"></script>
-  <script src="site.js?v=1"></script>
-  <script src="main.js?v=6"></script>
+  <script src="site.js?v=2"></script>
+  <script src="main.js?v=7"></script>
 </body>
 </html>

@@ -4,9 +4,15 @@ const SITE = {
   email: "hello@socialvortex.studio",
   // Paste the full profile links here. Anything left empty shows as plain text instead of a broken link.
   social: { instagram: "", tiktok: "", linkedin: "" },
-  // Add real client quotes here and the testimonials section appears on the home page:
-  // { quote: "…", name: "…", role: "…, Company" }
-  testimonials: [],
+  // PLACEHOLDERS: replace each one with a real client quote, and delete any you don't need.
+  // photo is optional ("assets/people/name.webp"); without it the card shows the person's initials.
+  // With an empty list, the whole section disappears from the home page.
+  testimonials: [
+    { title: "Client headline goes here", quote: "Placeholder. Swap this for a real quote from a client: two to four sentences about what it was like to work together.", name: "Client name", role: "Role, Company", photo: "" },
+    { title: "One line that sums it up", quote: "Placeholder. The best quotes are specific: what the problem was, what changed and how it felt along the way.", name: "Client name", role: "Role, Company", photo: "" },
+    { title: "Short and sweet works too", quote: "Placeholder. Ask the client for permission to use their name, role and photo before this goes in.", name: "Client name", role: "Role, Company", photo: "" },
+    { title: "Last card on the pile", quote: "Placeholder. This one stays on top at the end, so save your favourite quote for here.", name: "Client name", role: "Role, Company", photo: "" },
+  ],
 };
 
 (function () {
@@ -66,17 +72,21 @@ const SITE = {
     if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
   });
 
-  /* ---------- testimonials (only when there are real ones) ---------- */
+  /* ---------- testimonials (the scroll effect lives in main.js) ---------- */
   const quotes = document.querySelector(".quotes");
   if (quotes && SITE.testimonials.length) {
     const list = quotes.querySelector(".quotes-list");
+    const dots = quotes.querySelector(".quotes-dots");
     SITE.testimonials.forEach((t) => {
       const card = make("figure", "quote-card");
-      card.append(make("blockquote", "", t.quote));
-      const cap = make("figcaption");
-      cap.append(make("strong", "", t.name), make("span", "", t.role));
-      card.append(cap);
+      const who = make("figcaption", "quote-who");
+      const pic = make("span", "quote-pic", t.photo ? "" : t.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase());
+      if (t.photo) { const img = make("img"); img.src = t.photo; img.alt = ""; pic.append(img); }
+      else pic.setAttribute("aria-hidden", "true");
+      who.append(pic, make("strong", "", t.name), make("span", "quote-role", t.role));
+      card.append(make("h3", "quote-title", t.title), who, make("blockquote", "", t.quote));
       list.append(card);
+      dots.append(make("span"));
     });
     quotes.hidden = false;
   }

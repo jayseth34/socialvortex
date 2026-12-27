@@ -544,6 +544,36 @@ function init() {
     });
   })();
 
+  // ================= TESTIMONIALS: panel pins while cards are dealt onto a messy pile =================
+  (function testimonials() {
+    const section = document.querySelector(".quotes");
+    if (!section || section.hidden) return;
+    const cards = gsap.utils.toArray(".quote-card", section);
+    const dots = gsap.utils.toArray(".quotes-dots span", section);
+    if (cards.length < 2) return;
+    section.classList.add("is-stacked");
+    const TILT = [7, -8, 5, -6, 8, -5];
+    const small = window.innerWidth <= 900 ? 0.6 : 1;
+    const mark = (n) => dots.forEach((dot, i) => dot.classList.toggle("is-on", i === n));
+    gsap.set(cards, { xPercent: -50, yPercent: -50 });
+    gsap.set(cards.slice(1), { y: () => window.innerHeight * 1.15, rotation: (i) => -TILT[(i + 1) % TILT.length] * 2 * small });
+    mark(0);
+    const steps = cards.length - 1;
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: section.querySelector(".quotes-pin"), start: "top top",
+        end: () => "+=" + Math.round(window.innerHeight * 0.85 * (steps + 0.4)),
+        pin: true, scrub: 0.7, anticipatePin: 1, invalidateOnRefresh: true,
+      },
+      onUpdate: () => mark(Math.min(steps, Math.floor(tl.time() + 0.45))),
+    });
+    for (let i = 1; i <= steps; i++) {
+      tl.to(cards[i], { y: 0, rotation: 0, duration: 0.75, ease: "power2.out" }, i - 1 + 0.15)
+        .to(cards[i - 1], { rotation: TILT[(i - 1) % TILT.length] * small, duration: 0.6, ease: "power1.inOut" }, i - 1 + 0.15);
+    }
+    tl.to({}, { duration: 0.4 });
+  })();
+
   // Big headings: masked line reveal
   document.querySelectorAll("[data-lines]").forEach((h) => {
     const s = SplitText.create(h, { type: "lines", mask: "lines" });
