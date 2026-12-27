@@ -142,7 +142,7 @@ img, svg { display: block; }
 }
 .hero-pill-text-mask { display: block; overflow: hidden; }
 .hero-pill-text { display: block; }
-.hero-pill-a { left: 44.5%; top: calc(98px + 2.4vw); rotate: 2deg; }
+.hero-pill-a { left: 60.5%; top: calc(98px + 1vw); rotate: 4deg; }
 .hero-pill-b { left: 25.8%; top: calc(98px + 6.1vw); rotate: -8deg; }
 .hero-pill-c { left: 64%; top: calc(98px + 13.4vw); rotate: -5deg; }
 
@@ -323,6 +323,19 @@ img, svg { display: block; }
 .work-cover svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .work-cover path { stroke-linecap: round; stroke-linejoin: round; }
 
+/* service each project shows off: always visible, bottom-left of the panel */
+.work-service {
+  position: absolute; z-index: 5; left: 0; right: 0; bottom: 0;
+  padding: 22vh var(--gutter) 5vh; pointer-events: none;
+  background: linear-gradient(to top, rgba(10, 10, 10, .78), rgba(10, 10, 10, 0));
+  color: var(--white);
+}
+.work-service-name {
+  font-family: var(--display); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(46px, 8.6vw, 170px); line-height: 1; letter-spacing: 0;
+}
+.work-service-para { margin-top: 12px; max-width: 560px; font-size: clamp(16px, 1.45vw, 26px); line-height: 1.2; text-wrap: balance; }
+
 .work-info { display: flex; flex-direction: column; align-items: center; gap: 6px; z-index: 30; }
 .wpill-wrap { display: flex; align-items: center; gap: 6px; }
 .wpill { display: inline-block; border-radius: 100px; white-space: nowrap; }
@@ -335,7 +348,7 @@ img, svg { display: block; }
   .work-card { cursor: none; }
 }
 @media (max-width: 991px), (hover: none), (pointer: coarse) {
-  .work-info { position: absolute; right: 12px; bottom: 12px; align-items: flex-end; }
+  .work-info { position: absolute; right: 12px; top: 12px; align-items: flex-end; }
   .wpill-lg { font-size: 26px; }
   .wpill-sm { font-size: 13px; padding: 6px 12px; }
 }
@@ -439,7 +452,7 @@ img, svg { display: block; }
   .hero-swirl-left { width: 22vw; min-width: 0; top: 30vh; }
   .hero-swirl-right { width: 24vw; min-width: 0; top: 14vh; }
   .hero-pill { padding: 6px 14px; }
-  .hero-pill-a { left: 46%; top: calc(120px + 4vw); }
+  .hero-pill-a { left: 70%; top: calc(120px - 1vw); }
   .hero-pill-b { left: 4%; top: calc(120px + 12vw); }
   .hero-pill-c { left: 54%; top: calc(120px + 25vw); }
   .ribbon { margin-top: 3vw; }
@@ -482,7 +495,7 @@ img, svg { display: block; }
   .hero-heading-wrap { padding-top: 104px; }
   .hero-heading { font-size: 17.5vw; line-height: .92; padding: 0 2vw; }
   .hero-pill { padding: 7px 14px; font-size: 13px; }
-  .hero-pill-a { left: auto; right: 1vw; top: calc(104px - 2vw); rotate: 6deg; }
+  .hero-pill-a { left: auto; right: 1vw; top: calc(104px - 6vw); rotate: 6deg; }
   .hero-pill-b { left: 3vw; top: calc(104px + 33vw); rotate: -8deg; }
   .hero-pill-c { left: auto; right: 2vw; top: calc(104px + 36vw); rotate: -5deg; }
   .hero-swirl-left { top: auto; bottom: 46vh; width: 20vw; }
