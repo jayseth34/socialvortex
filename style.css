@@ -363,15 +363,16 @@ img, svg { display: block; }
 
 /* ================= SERVICES (scroll-drawn path) ================= */
 .services { background: var(--cream); padding: 10vh 10px 12vh; overflow: hidden; }
-.svc-body { position: relative; width: 100%; aspect-ratio: 1600 / 3000; margin-top: 4vh; }
-.svc-road { --road: clamp(38px, 6.4vw, 116px); position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.svc-road path { stroke-linejoin: round; }
-.road-asphalt { stroke: #2B2A2A; stroke-width: var(--road); }
-.road-edge { stroke: var(--white); stroke-width: calc(var(--road) * .86); }
-.road-lane { stroke: #2B2A2A; stroke-width: calc(var(--road) * .80); }
-.road-dash { stroke: var(--white); stroke-width: calc(var(--road) * .06); stroke-dasharray: calc(var(--road) * .42) calc(var(--road) * .32); }
-.road-dash-done { stroke: var(--orange); stroke-width: calc(var(--road) * .1); }
-.road-driven { stroke: #fff; stroke-width: calc(var(--road) * .3); stroke-dasharray: 1000 1000; stroke-dashoffset: 1000; }
+.svc-body { position: relative; width: 100%; aspect-ratio: 1600 / 2750; margin-top: 4vh; }
+.svc-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.svc-line path { stroke-width: clamp(10px, 1.15vw, 22px); stroke-linecap: round; stroke-linejoin: round; }
+.svc-base { stroke: #F9C6B0; }
+.svc-fill { stroke: var(--orange); stroke-dasharray: 1000 1000; stroke-dashoffset: 1000; }
+.svc-hole {
+  position: absolute; right: -4px; top: 0; width: 34px; height: 46px; z-index: 2;
+  background: var(--orange); border: 1.5px solid var(--black); border-radius: 50%;
+  box-shadow: 5px 2px 0 var(--black);
+}
 .svc-blocks { position: absolute; inset: 0; }
 .svc-block {
   position: absolute; z-index: 3; transform: translate(-50%, -50%);
@@ -410,9 +411,7 @@ img, svg { display: block; }
   .svc-block { position: relative; left: auto !important; top: auto !important; transform: none; align-self: center; font-size: 10vw; display: grid; grid-template-columns: auto auto; justify-content: center; justify-items: center; }
   .svc-word:nth-child(3), .svc-para { grid-column: 1 / -1; }
   .svc-para { position: static; margin: 14px auto 0; max-width: 300px; text-align: center; rotate: -4deg !important; }
-  /* blocks sit on alternate sides so the road can pass them */
-  .svc-block:nth-child(odd) { margin-left: 15vw; }
-  .svc-block:nth-child(even) { margin-right: 15vw; }
+  .svc-hole { width: 24px; height: 32px; }
 }
 
 /* ================= FAQ ================= */

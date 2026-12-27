@@ -467,59 +467,74 @@ function init() {
     etl.to(btn, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "back.out(2.5)" }, 0.9);
   })();
 
-  // ================= SERVICES: road centre line fills orange on scroll, each service blooms as it is reached =================
+  // ================= SERVICES: line fills orange on scroll, each service blooms as it is reached =================
   (function servicesPath() {
     const body = document.querySelector(".svc-body");
     if (!body) return;
 
-    // A winding road: straight stretches between services, wide bends around the open side of each one.
-    // Measured from the layout, so it never runs through the text on any screen size.
-    const svg = body.querySelector(".svc-road");
-    const driven = svg.querySelector(".road-driven");
-    function buildRoad() {
+    const stacked = window.innerWidth <= 900;
+
+    // One smooth line that runs down through every service icon, with a round loop after some of them.
+    // Measured from the layout, so it always meets the icons whatever the screen size.
+    const svg = body.querySelector(".svc-line");
+    const fill = svg.querySelector(".svc-fill");
+    const LOOP_AFTER = [1, 3]; // zero-based: after the 2nd and 4th service
+    function buildLine() {
       const w = body.offsetWidth, h = body.offsetHeight;
-      const road = parseFloat(getComputedStyle(svg.querySelector(".road-asphalt")).strokeWidth);
+      const narrow = window.innerWidth <= 900;
       const wrap = body.querySelector(".svc-blocks");
-      const spans = Array.from(body.querySelectorAll(".svc-block")).map((b) => {
-        // desktop blocks are centred on their top value with a transform, which offsetTop ignores
-        const abs = getComputedStyle(b).position === "absolute";
-        const top = wrap.offsetTop + b.offsetTop - (abs ? b.offsetHeight / 2 : 0);
-        const p = b.querySelector(".svc-para");
-        return { top, bottom: top + Math.max(b.offsetHeight, p.offsetTop + p.offsetHeight) };
+      const pts = Array.from(body.querySelectorAll(".svc-block")).map((b) => {
+        const icon = b.querySelector(".svc-icon"), para = b.querySelector(".svc-para");
+        // wide layout centres blocks with a transform, which offsetLeft/Top ignore
+        const x0 = wrap.offsetLeft + b.offsetLeft - (narrow ? 0 : b.offsetWidth / 2);
+        const y0 = wrap.offsetTop + b.offsetTop - (narrow ? 0 : b.offsetHeight / 2);
+        return {
+          x: x0 + icon.offsetLeft + icon.offsetWidth / 2,
+          y: y0 + icon.offsetTop + icon.offsetHeight / 2,
+          top: y0, bottom: y0 + Math.max(b.offsetHeight, para.offsetTop + para.offsetHeight),
+        };
       });
-      const rows = [Math.max(road * 0.6, spans[0].top - road * 1.4)];
-      for (let i = 0; i < spans.length - 1; i++) rows.push((spans[i].bottom + spans[i + 1].top) / 2);
-      rows.push(Math.min(h - road * 0.6, spans[spans.length - 1].bottom + road * 1.2));
-      const edge = Math.max(road * 0.62, w * 0.07); // road centre at the outside of a bend
-      let d = `M${w + road} ${rows[0]}`;
-      for (let i = 0; i < rows.length - 1; i++) {
-        const y1 = rows[i], y2 = rows[i + 1], left = i % 2 === 0;
-        const rad = Math.min((y2 - y1) / 2, w * 0.17);
-        const out = left ? edge : w - edge, inn = left ? edge + rad : w - edge - rad, s = left ? 0 : 1;
-        d += `L${inn} ${y1}A${rad} ${rad} 0 0 ${s} ${out} ${y1 + rad}L${out} ${y2 - rad}A${rad} ${rad} 0 0 ${s} ${inn} ${y2}`;
+      const f = (n) => n.toFixed(1);
+      const curve = (...n) => "C" + n.map(f).join(" ");
+      const first = pts[0], last = pts[pts.length - 1];
+      let d = `M${f(w - 8)} ${narrow ? 16 : 23}` + curve(w * 0.88, first.y * 0.12, first.x, first.y * 0.45, first.x, first.y);
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p = pts[i], q = pts[i + 1], dy = q.y - p.y;
+        if (narrow) {
+          // swing out to the open side between two services, then back in to the next icon
+          const mx = i % 2 ? w * 0.86 : w * 0.12, my = (p.bottom + q.top) / 2;
+          d += curve(p.x, p.y + (my - p.y) * 0.6, mx, my - (my - p.y) * 0.35, mx, my);
+          d += curve(mx, my + (q.y - my) * 0.7, q.x, q.y - (q.y - my) * 0.6, q.x, q.y);
+        } else if (LOOP_AFTER.includes(i)) {
+          const s = Math.sign(q.x - p.x), ux = 0.8, uy = 0.6, L = dy * 0.92;
+          const x = p.x + (q.x - p.x) * 0.42, y = p.y + dy * 0.36;
+          d += curve(p.x, p.y + dy * 0.2, x - s * ux * dy * 0.3, y - uy * dy * 0.3, x, y);
+          d += curve(x + s * ux * L, y + uy * L, x - s * ux * L, y + uy * L, x, y);
+          d += curve(x + s * ux * dy * 0.45, y - uy * dy * 0.45, q.x, q.y - dy * 0.75, q.x, q.y);
+        } else {
+          d += curve(p.x, p.y + dy * 0.85, q.x, q.y - dy * 0.85, q.x, q.y);
+        }
       }
-      d += `L${rows.length % 2 === 0 ? w + road : -road} ${rows[rows.length - 1]}`;
+      d += curve(last.x, last.y + (h - last.y) * 0.8, last.x * 0.5, h * 0.985, -40, h * 0.985);
       svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
       svg.querySelectorAll("path").forEach((p) => p.setAttribute("d", d));
     }
-    buildRoad();
-    ScrollTrigger.addEventListener("refresh", buildRoad);
+    buildLine();
+    ScrollTrigger.addEventListener("refresh", buildLine);
 
-    const stacked = window.innerWidth <= 900;
     const blocks = gsap.utils.toArray(".svc-block", body);
     blocks.forEach((b) => {
       const icon = b.querySelector(".svc-icon");
       icon.dataset.w = icon.getBoundingClientRect().width;
       gsap.set(icon, { scale: 0, opacity: 0 });
-      if (!stacked) gsap.set(icon, { width: 0 }); // stacked layout keeps the space, so the road stays clear of the text
+      if (!stacked) gsap.set(icon, { width: 0 }); // stacked layout keeps the space, so the line still meets the icon
       gsap.set(b.querySelector(".svc-para"), { scale: 0, opacity: 0 });
     });
 
     const tl = gsap.timeline({
       scrollTrigger: { trigger: body, start: "top 70%", end: "bottom 70%", scrub: 1.2, invalidateOnRefresh: true },
     });
-    // centre line turns orange as you drive down the page
-    tl.to(driven, { strokeDashoffset: 0, ease: "none", duration: 1 }, 0);
+    tl.to(fill, { strokeDashoffset: 0, ease: "none", duration: 1 }, 0);
     const n = blocks.length;
     blocks.forEach((b, i) => {
       const at = Math.max(0, (n > 1 ? i / (n - 1) : 0) * 0.92 + 0.02 - 0.04);

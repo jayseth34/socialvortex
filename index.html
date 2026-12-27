@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body class="is-loading">
 
@@ -227,22 +227,19 @@
       </div>
     </section>
 
-    <!-- ============ SERVICES (winding road) ============ -->
+    <!-- ============ SERVICES (scroll-drawn line) ============ -->
     <section class="services" id="services">
       <div class="projects-header">
         <p class="projects-eyebrow">OUR SERVICES</p>
         <div class="projects-heading-wrap"><h2 class="projects-heading">THIS IS OUR<br/>THING</h2></div>
       </div>
       <div class="svc-body">
-        <!-- Road: main.js draws the route around the service blocks -->
-        <svg class="svc-road" fill="none" aria-hidden="true">
-          <defs><mask id="road-progress" maskUnits="userSpaceOnUse" x="-200" y="-200" width="6000" height="9000"><path class="road-driven" pathLength="1000"/></mask></defs>
-          <path class="road-asphalt"/>
-          <path class="road-edge"/>
-          <path class="road-lane"/>
-          <path class="road-dash"/>
-          <path class="road-dash road-dash-done" mask="url(#road-progress)"/>
+        <!-- main.js draws the line through each service icon -->
+        <svg class="svc-line" fill="none" aria-hidden="true">
+          <path class="svc-base"/>
+          <path class="svc-fill" pathLength="1000"/>
         </svg>
+        <span class="svc-hole" aria-hidden="true"></span>
         <div class="svc-blocks">
           <div class="svc-block svc-1">
             <span class="svc-word">Social</span>
@@ -323,6 +320,6 @@
   <script src="assets/walkers-data.js"></script>
   <script src="assets/cats-data.js"></script>
   <script src="walkers.js"></script>
-  <script src="main.js?v=4"></script>
+  <script src="main.js?v=5"></script>
 </body>
 </html>
