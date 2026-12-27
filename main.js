@@ -544,34 +544,79 @@ function init() {
     });
   })();
 
-  // ================= TESTIMONIALS: panel pins while cards are dealt onto a messy pile =================
+  // ================= TESTIMONIALS: a messy pile. Top half of the panel = previous card (up), bottom half = next card (down). Never holds the scroll. =================
   (function testimonials() {
     const section = document.querySelector(".quotes");
     if (!section || section.hidden) return;
+    const panel = section.querySelector(".quotes-panel");
     const cards = gsap.utils.toArray(".quote-card", section);
-    const dots = gsap.utils.toArray(".quotes-dots span", section);
+    const dots = gsap.utils.toArray(".quotes-dots button", section);
     if (cards.length < 2) return;
     section.classList.add("is-stacked");
-    const TILT = [7, -8, 5, -6, 8, -5];
-    const small = window.innerWidth <= 900 ? 0.6 : 1;
-    const mark = (n) => dots.forEach((dot, i) => dot.classList.toggle("is-on", i === n));
-    gsap.set(cards, { xPercent: -50, yPercent: -50 });
-    gsap.set(cards.slice(1), { y: () => window.innerHeight * 1.15, rotation: (i) => -TILT[(i + 1) % TILT.length] * 2 * small });
-    mark(0);
-    const steps = cards.length - 1;
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: section.querySelector(".quotes-pin"), start: "top top",
-        end: () => "+=" + Math.round(window.innerHeight * 0.85 * (steps + 0.4)),
-        pin: true, scrub: 0.7, anticipatePin: 1, invalidateOnRefresh: true,
-      },
-      onUpdate: () => mark(Math.min(steps, Math.floor(tl.time() + 0.45))),
+
+    const n = cards.length;
+    const TILT = [-7, 7, -6, 8, -8, 5.5];
+    const soft = window.innerWidth <= 900 ? 0.6 : 1;
+    const tilt = (i) => TILT[i % TILT.length] * soft;
+    let top = 0, busy = false;
+
+    // depth 0 is the top card, then the ones that come next, in order
+    const settle = () => cards.forEach((c, i) => {
+      const depth = (i - top + n) % n;
+      c.style.zIndex = String(n - depth);
+      c.setAttribute("aria-hidden", String(depth !== 0));
+      dots[i].classList.toggle("is-on", depth === 0);
+      dots[i].setAttribute("aria-current", String(depth === 0));
     });
-    for (let i = 1; i <= steps; i++) {
-      tl.to(cards[i], { y: 0, rotation: 0, duration: 0.75, ease: "power2.out" }, i - 1 + 0.15)
-        .to(cards[i - 1], { rotation: TILT[(i - 1) % TILT.length] * small, duration: 0.6, ease: "power1.inOut" }, i - 1 + 0.15);
+    gsap.set(cards, { xPercent: -50, yPercent: -50, rotation: (i) => (i ? tilt(i) : 0) });
+    settle();
+
+    function go(to, dir) {
+      if (busy || to === top) return;
+      busy = true;
+      const old = cards[top], next = cards[to], from = top;
+      gsap.timeline({ onComplete: () => { busy = false; } })
+        .to(old, { y: () => dir * (panel.offsetHeight / 2 + old.offsetHeight * 0.62), rotation: tilt(from) * 1.6, duration: 0.42, ease: "power2.in" })
+        .to(next, { rotation: 0, duration: 0.45, ease: "back.out(1.6)" }, 0.16)
+        .add(() => { top = to; settle(); })
+        .to(old, { y: 0, rotation: tilt(from), duration: 0.6, ease: "power3.out" });
+      // the card we're heading to has to be directly under the one that is leaving
+      cards.forEach((c, i) => { c.style.zIndex = String(i === from ? n + 1 : i === to ? n : n - 1 - ((i - to + n) % n)); });
     }
-    tl.to({}, { duration: 0.4 });
+
+    const step = (dir) => go((top + dir + n) % n, dir);
+    const half = (y) => { const b = panel.getBoundingClientRect(); return y < b.top + b.height / 2 ? -1 : 1; };
+    panel.addEventListener("click", (e) => {
+      const i = dots.indexOf(e.target.closest("button"));
+      if (i >= 0) return go(i, i > top ? 1 : -1);
+      step(half(e.clientY));
+    });
+    // swipe on touch screens
+    let sx = null, sy = 0;
+    panel.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    panel.addEventListener("touchend", (e) => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      sx = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    // round arrow that trails the mouse
+    const cursor = section.querySelector(".quotes-cursor");
+    gsap.set(cursor, { xPercent: -50, yPercent: -50, scale: 0 });
+    const cx = gsap.quickTo(cursor, "x", { duration: 0.35, ease: "power3.out" });
+    const cy = gsap.quickTo(cursor, "y", { duration: 0.35, ease: "power3.out" });
+    const arrow = cursor.querySelector("svg");
+    let facing = -1;
+    const face = (dir) => { if (dir !== facing) { facing = dir; gsap.to(arrow, { rotation: dir > 0 ? 180 : 0, duration: 0.35, ease: "back.out(1.8)" }); } };
+    const track = (e) => { const r = panel.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    panel.addEventListener("mouseenter", (e) => { const [x, y] = track(e); cx(x, x); cy(y, y); face(half(e.clientY)); gsap.to(cursor, { scale: 1, duration: 0.35, ease: "back.out(2)" }); });
+    panel.addEventListener("mousemove", (e) => { const [x, y] = track(e); cx(x); cy(y); face(half(e.clientY)); });
+    panel.addEventListener("mouseleave", () => gsap.to(cursor, { scale: 0, duration: 0.25, ease: "power2.in" }));
+    // step aside over the markers so they stay clickable and visible
+    const rail = section.querySelector(".quotes-dots");
+    rail.addEventListener("mouseenter", () => gsap.to(cursor, { scale: 0, duration: 0.2, overwrite: "auto" }));
+    rail.addEventListener("mouseleave", () => gsap.to(cursor, { scale: 1, duration: 0.3, ease: "back.out(2)", overwrite: "auto" }));
   })();
 
   // Big headings: masked line reveal
@@ -594,22 +639,43 @@ function init() {
     scrollTrigger: { trigger: ".service-list", start: "top 80%" },
   });
 
-  // FAQ accordion with smooth height
-  document.querySelectorAll(".faq-item").forEach((item) => {
-    const summary = item.querySelector("summary");
-    const body = item.querySelector(".faq-body");
-    summary.addEventListener("click", (e) => {
+  // FAQ as a chat: the question shrinks into a bubble, the answer pops up as a reply. One open at a time.
+  (function faqChat() {
+    const items = gsap.utils.toArray(".faq-item");
+    const parts = (item) => ({ q: item.querySelector("summary"), body: item.querySelector(".faq-body"), p: item.querySelector(".faq-body p"), av: item.querySelector(".faq-avatar") });
+    function open(item) {
+      const { q, body, p, av } = parts(item);
+      gsap.killTweensOf([q, body, p, av]);
+      gsap.set([q, body, p, av], { clearProps: "all" });
+      const full = q.offsetWidth;
+      item.classList.remove("is-closing");
+      item.open = true;
+      const fit = q.offsetWidth;
+      gsap.fromTo(q, { width: full }, { width: fit, duration: 0.6, ease: "power3.inOut", clearProps: "width" });
+      gsap.fromTo(body, { height: 0 }, { height: body.offsetHeight, duration: 0.5, ease: "power3.inOut", clearProps: "height", onComplete: () => ScrollTrigger.refresh() });
+      gsap.fromTo(p, { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, delay: 0.22, ease: "back.out(1.5)", clearProps: "all" });
+      gsap.fromTo(av, { scale: 0, rotation: -140 }, { scale: 1, rotation: 0, duration: 0.55, delay: 0.32, ease: "back.out(1.8)", clearProps: "all" });
+    }
+    function close(item, last) {
+      const { q, body, p, av } = parts(item);
+      gsap.killTweensOf([q, body, p, av]);
+      item.classList.add("is-closing");
+      gsap.to(q, { width: item.offsetWidth, duration: 0.5, ease: "power3.inOut" });
+      gsap.to([p, av], { opacity: 0, scale: 0.85, duration: 0.2 });
+      gsap.to(body, { height: 0, overflow: "hidden", duration: 0.5, ease: "power3.inOut", onComplete: () => {
+        item.open = false;
+        item.classList.remove("is-closing");
+        gsap.set([q, body, p, av], { clearProps: "all" });
+        if (last) ScrollTrigger.refresh();
+      } });
+    }
+    items.forEach((item) => item.querySelector("summary").addEventListener("click", (e) => {
       e.preventDefault();
-      if (item.open) {
-        gsap.to(body, { height: 0, duration: 0.45, ease: "power2.inOut", onComplete: () => { item.open = false; gsap.set(body, { clearProps: "height" }); ScrollTrigger.refresh(); } });
-        item.querySelector(".faq-plus").style.transform = "rotate(0deg)";
-      } else {
-        item.open = true;
-        item.querySelector(".faq-plus").style.transform = "";
-        gsap.fromTo(body, { height: 0 }, { height: "auto", duration: 0.5, ease: "power2.out", onComplete: () => ScrollTrigger.refresh() });
-      }
-    });
-  });
+      const isOpen = item.open && !item.classList.contains("is-closing");
+      items.forEach((o) => { if (o !== item && o.open && !o.classList.contains("is-closing")) close(o); });
+      if (isOpen) close(item, true); else open(item);
+    }));
+  })();
   if (document.querySelector(".faq-item")) gsap.from(".faq-item", {
     y: 40, opacity: 0, duration: 0.7, stagger: 0.07, ease: "power3.out",
     scrollTrigger: { trigger: ".faq-list", start: "top 82%" },

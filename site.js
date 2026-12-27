@@ -8,10 +8,10 @@ const SITE = {
   // photo is optional ("assets/people/name.webp"); without it the card shows the person's initials.
   // With an empty list, the whole section disappears from the home page.
   testimonials: [
-    { title: "Client headline goes here", quote: "Placeholder. Swap this for a real quote from a client: two to four sentences about what it was like to work together.", name: "Client name", role: "Role, Company", photo: "" },
-    { title: "One line that sums it up", quote: "Placeholder. The best quotes are specific: what the problem was, what changed and how it felt along the way.", name: "Client name", role: "Role, Company", photo: "" },
-    { title: "Short and sweet works too", quote: "Placeholder. Ask the client for permission to use their name, role and photo before this goes in.", name: "Client name", role: "Role, Company", photo: "" },
-    { title: "Last card on the pile", quote: "Placeholder. This one stays on top at the end, so save your favourite quote for here.", name: "Client name", role: "Role, Company", photo: "" },
+    { title: "Client headline goes here, one or two lines that sum it up", quote: "Placeholder. Swap this for a real quote from a client: two to four sentences about what it was like to work together, in their own words.", name: "Client name", role: "Role, Company", photo: "" },
+    { title: "The best quotes are specific", quote: "Placeholder. What was the problem, what changed and how did it feel along the way? A small, true detail beats a big compliment every time.", name: "Client name", role: "Role, Company", photo: "" },
+    { title: "A longer headline works too, as long as it sounds like a real person", quote: "Placeholder. Ask the client for permission to use their name, role and photo before this one goes in.", name: "Client name", role: "Role, Company", photo: "" },
+    { title: "Short and sweet", quote: "Placeholder. Add as many cards as you like, or delete the ones you don’t need. The pile adjusts by itself.", name: "Client name", role: "Role, Company", photo: "" },
   ],
 };
 
@@ -72,7 +72,7 @@ const SITE = {
     if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
   });
 
-  /* ---------- testimonials (the scroll effect lives in main.js) ---------- */
+  /* ---------- testimonials (the click-through pile lives in main.js) ---------- */
   const quotes = document.querySelector(".quotes");
   if (quotes && SITE.testimonials.length) {
     const list = quotes.querySelector(".quotes-list");
@@ -86,7 +86,10 @@ const SITE = {
       who.append(pic, make("strong", "", t.name), make("span", "quote-role", t.role));
       card.append(make("h3", "quote-title", t.title), who, make("blockquote", "", t.quote));
       list.append(card);
-      dots.append(make("span"));
+      const dot = make("button");
+      dot.type = "button";
+      dot.setAttribute("aria-label", `Show testimonial ${dots.children.length + 1}`);
+      dots.append(dot);
     });
     quotes.hidden = false;
   }

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=10" />
 </head>
 <body class="is-loading">
 
@@ -281,7 +281,7 @@
       </div>
     </section>
 
-    <!-- ============ TESTIMONIALS (stacking cards; quotes live in site.js) ============ -->
+    <!-- ============ TESTIMONIALS (click-through pile; quotes live in site.js) ============ -->
     <section class="quotes" id="testimonials" hidden>
       <div class="projects-header">
         <p class="projects-eyebrow">KIND WORDS</p>
@@ -290,24 +290,47 @@
       <div class="quotes-pin">
         <div class="quotes-panel">
           <div class="quotes-list"></div>
-          <div class="quotes-dots" aria-hidden="true"></div>
+          <div class="quotes-dots"></div>
+          <span class="quotes-cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></svg></span>
         </div>
       </div>
     </section>
 
-    <!-- ============ FAQ ============ -->
-    <section class="faq">
-      <p class="eyebrow">Frequently asked questions</p>
-      <h2 class="section-heading" data-lines>THINGS YOU MIGHT ASK</h2>
+    <!-- ============ FAQ (chat bubbles) ============ -->
+    <section class="faq" id="faq">
+      <div class="faq-side">
+        <p class="faq-eyebrow">FREQUENTLY ASKED QUESTIONS</p>
+        <h2 class="faq-heading" data-lines>THINGS YOU<br/>MIGHT ASK</h2>
+          <svg class="faq-art" viewBox="0 0 520 400" fill="none" stroke="#0A0A0A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 372H96M330 372H470"/>
+            <g transform="rotate(-9 210 240)">
+              <rect x="128" y="92" width="168" height="290" rx="30" fill="#FDF8F5"/>
+              <path d="M190 114H234"/>
+              <path d="M150 156H226A14 14 0 0 1 240 170V184A14 14 0 0 1 226 198H150Z" fill="#FBC9B0"/>
+              <path d="M274 218H198A14 14 0 0 0 184 232V246A14 14 0 0 0 198 260H274Z" fill="#FF5400"/>
+              <path d="M150 280H206A14 14 0 0 1 220 294V308A14 14 0 0 1 206 322H150Z" fill="#FBC9B0"/>
+              <path d="M150 350H274"/>
+            </g>
+            <g class="faq-art-ask">
+              <path d="M352 34H446A34 34 0 0 1 480 68V122A34 34 0 0 1 446 156H372L330 190V68A34 34 0 0 1 352 34Z" fill="#FF5400"/>
+              <path d="M386 82C386 58 424 58 424 82C424 98 405 98 405 114M405 132V133" stroke="#FDF8F5" stroke-width="10"/>
+            </g>
+            <g class="faq-art-type">
+              <path d="M356 236H456A28 28 0 0 1 484 264V270A28 28 0 0 1 456 298H328V264A28 28 0 0 1 356 236Z" fill="#0A0A0A"/>
+              <g fill="#FDF8F5" stroke="none"><circle class="faq-dot" cx="376" cy="267" r="8"/><circle class="faq-dot" cx="406" cy="267" r="8"/><circle class="faq-dot" cx="436" cy="267" r="8"/></g>
+            </g>
+            <path d="M58 96L78 116M30 150H58M104 58L110 84" stroke="#FF5400"/>
+          </svg>
+      </div>
       <div class="faq-list">
-        <details class="faq-item"><summary>What platforms do you work on?<span class="faq-plus"></span></summary><div class="faq-body"><p>Instagram, TikTok, LinkedIn, YouTube Shorts and wherever your audience is actually spending their thumbs.</p></div></details>
-        <details class="faq-item"><summary>How much does a social retainer cost?<span class="faq-plus"></span></summary><div class="faq-body"><p>It depends on volume and platforms. We price on scope, not on a number pulled out of a hat. Tell us what you have in mind and we’ll take it from there.</p></div></details>
-        <details class="faq-item"><summary>Can you take over an existing account?<span class="faq-plus"></span></summary><div class="faq-body"><p>Of course. Not everything needs to be deleted and rebuilt. Sometimes an account just needs a fresh pair of eyes and a few very intentional changes.</p></div></details>
-        <details class="faq-item"><summary>Do you guarantee going viral?<span class="faq-plus"></span></summary><div class="faq-body"><p>Nobody honest can. What we guarantee is a plan, a rhythm and content good enough to give the algorithm a real reason to push it.</p></div></details>
-        <details class="faq-item"><summary>Do we have to be on camera?<span class="faq-plus"></span></summary><div class="faq-body"><p>Only if you want to be. Plenty of good content never shows a face. If you do fancy it, we’ll make it as painless as possible.</p></div></details>
-        <details class="faq-item"><summary>How much of our time will it take?<span class="faq-plus"></span></summary><div class="faq-body"><p>More at the start, less once we’ve found the rhythm. You know your business best, so we’ll need your brain now and then, just not all day.</p></div></details>
-        <details class="faq-item"><summary>Can you run our ads as well?<span class="faq-plus"></span></summary><div class="faq-body"><p>Yes. Paid social is one of our services, and it works best when the people making the ads also know the content.</p></div></details>
-        <details class="faq-item"><summary>Can you start yesterday?<span class="faq-plus"></span></summary><div class="faq-body"><p>We checked. Unfortunately, yesterday is fully booked. Send us a message and we’ll tell you when we can realistically start.</p></div></details>
+          <details class="faq-item" open><summary><span>What platforms do you work on?</span></summary><div class="faq-body"><p>Instagram, TikTok, LinkedIn, YouTube Shorts and wherever your audience is actually spending their thumbs.</p><span class="faq-avatar" aria-hidden="true"><svg viewBox="-32 -32 64 64"><path d="M0.0 -24.0L5.3 -23.1L10.1 -21.0L14.3 -17.9L17.6 -14.1L20.0 -9.6L21.3 -4.9L21.5 0.0L20.6 4.7L18.7 9.0L16.0 12.7L12.5 15.7L8.6 17.8L4.3 18.9L0.0 19.0L-4.1 18.2L-7.9 16.5L-11.2 14.0L-13.7 11.0L-15.5 7.5L-16.4 3.8L-16.5 0.0L-15.7 -3.6L-14.2 -6.8L-12.1 -9.6L-9.4 -11.8L-6.4 -13.3L-3.2 -14.0L-0.0 -14.0L3.0 -13.3L5.8 -12.0L8.1 -10.1L9.8 -7.8L11.0 -5.3L11.6 -2.6L11.5 -0.0L10.9 2.5L9.7 4.7L8.2 6.5L6.3 7.9L4.2 8.8L2.1 9.1L0.0 9.0L-1.9 8.4L-3.6 7.5L-4.9 6.2L-5.9 4.7L-6.5 3.1L-6.7 1.5L-6.5 0.0L-6.0 -1.4L-5.2 -2.5L-4.2 -3.4L-3.2 -4.0L-2.0 -4.2L-1.0 -4.2L-0.0 -4.0L0.8 -3.6L1.4 -3.0"/></svg></span></div></details>
+          <details class="faq-item"><summary><span>How much does a social retainer cost?</span></summary><div class="faq-body"><p>That comes down to how many platforms you’re on and how much you want to post. Share your goals and a rough budget, and we’ll come back with a plan that fits both.</p><span class="faq-avatar" aria-hidden="true"><svg viewBox="-32 -32 64 64"><path d="M0.0 -24.0L5.3 -23.1L10.1 -21.0L14.3 -17.9L17.6 -14.1L20.0 -9.6L21.3 -4.9L21.5 0.0L20.6 4.7L18.7 9.0L16.0 12.7L12.5 15.7L8.6 17.8L4.3 18.9L0.0 19.0L-4.1 18.2L-7.9 16.5L-11.2 14.0L-13.7 11.0L-15.5 7.5L-16.4 3.8L-16.5 0.0L-15.7 -3.6L-14.2 -6.8L-12.1 -9.6L-9.4 -11.8L-6.4 -13.3L-3.2 -14.0L-0.0 -14.0L3.0 -13.3L5.8 -12.0L8.1 -10.1L9.8 -7.8L11.0 -5.3L11.6 -2.6L11.5 -0.0L10.9 2.5L9.7 4.7L8.2 6.5L6.3 7.9L4.2 8.8L2.1 9.1L0.0 9.0L-1.9 8.4L-3.6 7.5L-4.9 6.2L-5.9 4.7L-6.5 3.1L-6.7 1.5L-6.5 0.0L-6.0 -1.4L-5.2 -2.5L-4.2 -3.4L-3.2 -4.0L-2.0 -4.2L-1.0 -4.2L-0.0 -4.0L0.8 -3.6L1.4 -3.0"/></svg></span></div></details>
+          <details class="faq-item"><summary><span>Can you take over an existing account?</span></summary><div class="faq-body"><p>Yes, and you keep everything you’ve built. We start by looking at what your followers already respond to, then do more of that and quietly retire the rest.</p><span class="faq-avatar" aria-hidden="true"><svg viewBox="-32 -32 64 64"><path d="M0.0 -24.0L5.3 -23.1L10.1 -21.0L14.3 -17.9L17.6 -14.1L20.0 -9.6L21.3 -4.9L21.5 0.0L20.6 4.7L18.7 9.0L16.0 12.7L12.5 15.7L8.6 17.8L4.3 18.9L0.0 19.0L-4.1 18.2L-7.9 16.5L-11.2 14.0L-13.7 11.0L-15.5 7.5L-16.4 3.8L-16.5 0.0L-15.7 -3.6L-14.2 -6.8L-12.1 -9.6L-9.4 -11.8L-6.4 -13.3L-3.2 -14.0L-0.0 -14.0L3.0 -13.3L5.8 -12.0L8.1 -10.1L9.8 -7.8L11.0 -5.3L11.6 -2.6L11.5 -0.0L10.9 2.5L9.7 4.7L8.2 6.5L6.3 7.9L4.2 8.8L2.1 9.1L0.0 9.0L-1.9 8.4L-3.6 7.5L-4.9 6.2L-5.9 4.7L-6.5 3.1L-6.7 1.5L-6.5 0.0L-6.0 -1.4L-5.2 -2.5L-4.2 -3.4L-3.2 -4.0L-2.0 -4.2L-1.0 -4.2L-0.0 -4.0L0.8 -3.6L1.4 -3.0"/></svg></span></div></details>
+          <details class="faq-item"><summary><span>Do you guarantee going viral?</span></summary><div class="faq-body"><p>Nobody honest can. What we guarantee is a plan, a rhythm and content good enough to give the algorithm a real reason to push it.</p><span class="faq-avatar" aria-hidden="true"><svg viewBox="-32 -32 64 64"><path d="M0.0 -24.0L5.3 -23.1L10.1 -21.0L14.3 -17.9L17.6 -14.1L20.0 -9.6L21.3 -4.9L21.5 0.0L20.6 4.7L18.7 9.0L16.0 12.7L12.5 15.7L8.6 17.8L4.3 18.9L0.0 19.0L-4.1 18.2L-7.9 16.5L-11.2 14.0L-13.7 11.0L-15.5 7.5L-16.4 3.8L-16.5 0.0L-15.7 -3.6L-14.2 -6.8L-12.1 -9.6L-9.4 -11.8L-6.4 -13.3L-3.2 -14.0L-0.0 -14.0L3.0 -13.3L5.8 -12.0L8.1 -10.1L9.8 -7.8L11.0 -5.3L11.6 -2.6L11.5 -0.0L10.9 2.5L9.7 4.7L8.2 6.5L6.3 7.9L4.2 8.8L2.1 9.1L0.0 9.0L-1.9 8.4L-3.6 7.5L-4.9 6.2L-5.9 4.7L-6.5 3.1L-6.7 1.5L-6.5 0.0L-6.0 -1.4L-5.2 -2.5L-4.2 -3.4L-3.2 -4.0L-2.0 -4.2L-1.0 -4.2L-0.0 -4.0L0.8 -3.6L1.4 -3.0"/></svg></span></div></details>
+          <details class="faq-item"><summary><span>Do we have to be on camera?</span></summary><div class="faq-body"><p>Only if you want to be. Plenty of good content never shows a face. If you do fancy it, we’ll make it as painless as possible.</p><span class="faq-avatar" aria-hidden="true"><svg viewBox="-32 -32 64 64"><path d="M0.0 -24.0L5.3 -23.1L10.1 -21.0L14.3 -17.9L17.6 -14.1L20.0 -9.6L21.3 -4.9L21.5 0.0L20.6 4.7L18.7 9.0L16.0 12.7L12.5 15.7L8.6 17.8L4.3 18.9L0.0 19.0L-4.1 18.2L-7.9 16.5L-11.2 14.0L-13.7 11.0L-15.5 7.5L-16.4 3.8L-16.5 0.0L-15.7 -3.6L-14.2 -6.8L-12.1 -9.6L-9.4 -11.8L-6.4 -13.3L-3.2 -14.0L-0.0 -14.0L3.0 -13.3L5.8 -12.0L8.1 -10.1L9.8 -7.8L11.0 -5.3L11.6 -2.6L11.5 -0.0L10.9 2.5L9.7 4.7L8.2 6.5L6.3 7.9L4.2 8.8L2.1 9.1L0.0 9.0L-1.9 8.4L-3.6 7.5L-4.9 6.2L-5.9 4.7L-6.5 3.1L-6.7 1.5L-6.5 0.0L-6.0 -1.4L-5.2 -2.5L-4.2 -3.4L-3.2 -4.0L-2.0 -4.2L-1.0 -4.2L-0.0 -4.0L0.8 -3.6L1.4 -3.0"/></svg></span></div></details>
+          <details class="faq-item"><summary><span>How much of our time will it take?</span></summary><div class="faq-body"><p>More at the start, less once we’ve found the rhythm. You know your business best, so we’ll need your brain now and then, just not all day.</p><span class="faq-avatar" aria-hidden="true"><svg viewBox="-32 -32 64 64"><path d="M0.0 -24.0L5.3 -23.1L10.1 -21.0L14.3 -17.9L17.6 -14.1L20.0 -9.6L21.3 -4.9L21.5 0.0L20.6 4.7L18.7 9.0L16.0 12.7L12.5 15.7L8.6 17.8L4.3 18.9L0.0 19.0L-4.1 18.2L-7.9 16.5L-11.2 14.0L-13.7 11.0L-15.5 7.5L-16.4 3.8L-16.5 0.0L-15.7 -3.6L-14.2 -6.8L-12.1 -9.6L-9.4 -11.8L-6.4 -13.3L-3.2 -14.0L-0.0 -14.0L3.0 -13.3L5.8 -12.0L8.1 -10.1L9.8 -7.8L11.0 -5.3L11.6 -2.6L11.5 -0.0L10.9 2.5L9.7 4.7L8.2 6.5L6.3 7.9L4.2 8.8L2.1 9.1L0.0 9.0L-1.9 8.4L-3.6 7.5L-4.9 6.2L-5.9 4.7L-6.5 3.1L-6.7 1.5L-6.5 0.0L-6.0 -1.4L-5.2 -2.5L-4.2 -3.4L-3.2 -4.0L-2.0 -4.2L-1.0 -4.2L-0.0 -4.0L0.8 -3.6L1.4 -3.0"/></svg></span></div></details>
+          <details class="faq-item"><summary><span>Can you run our ads as well?</span></summary><div class="faq-body"><p>Yes. Paid social is one of our services, and it works best when the people making the ads also know the content.</p><span class="faq-avatar" aria-hidden="true"><svg viewBox="-32 -32 64 64"><path d="M0.0 -24.0L5.3 -23.1L10.1 -21.0L14.3 -17.9L17.6 -14.1L20.0 -9.6L21.3 -4.9L21.5 0.0L20.6 4.7L18.7 9.0L16.0 12.7L12.5 15.7L8.6 17.8L4.3 18.9L0.0 19.0L-4.1 18.2L-7.9 16.5L-11.2 14.0L-13.7 11.0L-15.5 7.5L-16.4 3.8L-16.5 0.0L-15.7 -3.6L-14.2 -6.8L-12.1 -9.6L-9.4 -11.8L-6.4 -13.3L-3.2 -14.0L-0.0 -14.0L3.0 -13.3L5.8 -12.0L8.1 -10.1L9.8 -7.8L11.0 -5.3L11.6 -2.6L11.5 -0.0L10.9 2.5L9.7 4.7L8.2 6.5L6.3 7.9L4.2 8.8L2.1 9.1L0.0 9.0L-1.9 8.4L-3.6 7.5L-4.9 6.2L-5.9 4.7L-6.5 3.1L-6.7 1.5L-6.5 0.0L-6.0 -1.4L-5.2 -2.5L-4.2 -3.4L-3.2 -4.0L-2.0 -4.2L-1.0 -4.2L-0.0 -4.0L0.8 -3.6L1.4 -3.0"/></svg></span></div></details>
+          <details class="faq-item"><summary><span>How soon can we get going?</span></summary><div class="faq-body"><p>Send us a message with what you need and when. We’ll tell you honestly what’s possible, even if the answer is “not by Friday”.</p><span class="faq-avatar" aria-hidden="true"><svg viewBox="-32 -32 64 64"><path d="M0.0 -24.0L5.3 -23.1L10.1 -21.0L14.3 -17.9L17.6 -14.1L20.0 -9.6L21.3 -4.9L21.5 0.0L20.6 4.7L18.7 9.0L16.0 12.7L12.5 15.7L8.6 17.8L4.3 18.9L0.0 19.0L-4.1 18.2L-7.9 16.5L-11.2 14.0L-13.7 11.0L-15.5 7.5L-16.4 3.8L-16.5 0.0L-15.7 -3.6L-14.2 -6.8L-12.1 -9.6L-9.4 -11.8L-6.4 -13.3L-3.2 -14.0L-0.0 -14.0L3.0 -13.3L5.8 -12.0L8.1 -10.1L9.8 -7.8L11.0 -5.3L11.6 -2.6L11.5 -0.0L10.9 2.5L9.7 4.7L8.2 6.5L6.3 7.9L4.2 8.8L2.1 9.1L0.0 9.0L-1.9 8.4L-3.6 7.5L-4.9 6.2L-5.9 4.7L-6.5 3.1L-6.7 1.5L-6.5 0.0L-6.0 -1.4L-5.2 -2.5L-4.2 -3.4L-3.2 -4.0L-2.0 -4.2L-1.0 -4.2L-0.0 -4.0L0.8 -3.6L1.4 -3.0"/></svg></span></div></details>
       </div>
     </section>
 
@@ -337,7 +360,7 @@
   <script src="assets/walkers-data.js"></script>
   <script src="assets/cats-data.js"></script>
   <script src="walkers.js"></script>
-  <script src="site.js?v=2"></script>
-  <script src="main.js?v=7"></script>
+  <script src="site.js?v=3"></script>
+  <script src="main.js?v=9"></script>
 </body>
 </html>

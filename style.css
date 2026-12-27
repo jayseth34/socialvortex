@@ -414,22 +414,52 @@ img, svg { display: block; }
   .svc-hole { width: 24px; height: 32px; }
 }
 
-/* ================= FAQ ================= */
-.faq { background: var(--cream); padding: 18vh 7vw; }
-.faq-list { margin-top: 8vh; }
-.faq-item { border-bottom: 2px solid var(--black); }
+/* ================= FAQ (chat bubbles) ================= */
+.faq { background: var(--cream); padding: 16vh 20px 18vh; display: grid; grid-template-columns: 41% 1fr; gap: 16px; align-items: start; }
+.faq-side { position: sticky; top: 90px; min-height: calc(100vh - 130px); display: flex; flex-direction: column; }
+.faq-eyebrow { font-size: clamp(15px, 1.25vw, 24px); letter-spacing: -.01em; margin-bottom: 5vh; }
+.faq-heading { font-family: var(--display); font-weight: 400; font-size: clamp(56px, 7.2vw, 140px); line-height: .95; color: var(--black); }
+.faq-art { width: min(88%, 62vh); height: auto; margin-top: auto; overflow: visible; }
+.faq-art-ask { animation: faq-bob 3.4s ease-in-out infinite; }
+.faq-art-type { animation: faq-bob 3.4s ease-in-out -1.7s infinite; }
+.faq-dot { animation: faq-type 1.2s ease-in-out infinite; }
+.faq-dot:nth-child(2) { animation-delay: .15s; }
+.faq-dot:nth-child(3) { animation-delay: .3s; }
+@keyframes faq-bob { 50% { transform: translateY(-9px); } }
+@keyframes faq-type { 0%, 60%, 100% { transform: none; opacity: .55; } 30% { transform: translateY(-7px); opacity: 1; } }
+.faq-list { padding-top: 7vh; display: grid; gap: 16px; }
+.faq-item { min-width: 0; }
 .faq-item summary {
-  list-style: none; cursor: pointer;
-  display: flex; justify-content: space-between; align-items: center; gap: 24px;
-  padding: 28px 0; font-size: clamp(20px, 2.2vw, 34px); letter-spacing: -0.03em;
+  list-style: none; cursor: pointer; width: 100%; max-width: 100%;
+  background: #F1E2D9; border: 1px solid transparent; border-radius: 30px 30px 30px 0;
+  padding: 15px 32px 16px; font-size: clamp(17px, 1.25vw, 24px); line-height: 1.3; letter-spacing: -.02em;
+  transition: background .25s, border-color .25s;
 }
 .faq-item summary::-webkit-details-marker { display: none; }
-.faq-plus { position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--black); transition: background .3s, transform .4s cubic-bezier(.34,1.6,.64,1); }
-.faq-plus::before, .faq-plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 2px; background: var(--white); translate: -50% -50%; }
-.faq-plus::after { rotate: 90deg; }
-.faq-item[open] .faq-plus { background: var(--orange); transform: rotate(45deg); }
-.faq-body { overflow: hidden; }
-.faq-body p { padding: 0 0 30px; max-width: 760px; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.4; font-weight: 400; }
+.faq-item summary:hover { background: #FBD9C7; }
+.faq-item summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.faq-item[open]:not(.is-closing) summary { border-color: var(--orange); background: #F1E2D9; }
+.faq-item[open] summary { width: fit-content; padding-right: 84px; }
+.faq-body { display: flex; justify-content: flex-end; align-items: flex-end; gap: 8px; }
+.faq-body p {
+  margin-top: 8px; width: 68%; border: 1px solid #CDBDB3; border-radius: 34px 34px 0 34px;
+  padding: 24px 32px 26px; font-weight: 400; font-size: clamp(16px, 1.25vw, 23px); line-height: 1.33;
+  transform-origin: 100% 100%;
+}
+.faq-avatar { flex: none; width: 58px; height: 58px; border-radius: 50%; background: var(--orange); display: grid; place-items: center; }
+.faq-avatar svg { width: 60%; height: 60%; overflow: visible; }
+.faq-avatar path { fill: none; stroke: var(--white); stroke-width: 6; stroke-linecap: round; }
+@media (max-width: 900px) {
+  .faq { grid-template-columns: 1fr; padding: 12vh var(--gutter); }
+  .faq-side { position: static; min-height: 0; }
+  .faq-heading { font-size: clamp(60px, 17vw, 130px); }
+  .faq-art { display: none; }
+  .faq-list { padding-top: 4vh; gap: 12px; }
+  .faq-item summary { padding: 14px 22px 15px; border-radius: 26px 26px 26px 0; }
+  .faq-item[open] summary { padding-right: 34px; }
+  .faq-body p { width: auto; flex: 1; margin-left: 9%; padding: 18px 22px 20px; border-radius: 26px 26px 0 26px; }
+  .faq-avatar { width: 42px; height: 42px; }
+}
 
 /* ================= FOOTER ================= */
 .footer { background: var(--black); color: var(--white); padding: 20vh 7vw 30px; text-align: center; }
@@ -523,8 +553,6 @@ img, svg { display: block; }
   .svc-blocks { gap: 120px; }
   .svc-para { font-size: 15px; padding: 12px 18px; max-width: 290px; }
 
-  .faq { padding: 12vh 6vw; }
-  .faq-list { margin-top: 5vh; }
   .footer { padding-top: 14vh; }
   .footer-heading { font-size: 15vw; }
   .footer-grid { margin-top: 10vh; gap: 28px 16px; }
@@ -614,38 +642,55 @@ html.talk-open { overflow: hidden; }
 .caps-list li { background: var(--white); border-radius: 100px; padding: 14px 30px; font-size: clamp(18px, 2.1vw, 38px); transition: background .25s, color .25s, rotate .25s; }
 .caps-list li:hover { background: var(--orange); color: var(--white); rotate: -2deg; }
 
-/* ================= TESTIMONIALS (stacking cards) ================= */
+/* ================= TESTIMONIALS (click-through pile) ================= */
 .quotes { background: var(--cream); padding: 12vh 0 0; }
-.quotes-pin { padding: 2.4vh 1.4vw; }
-.quotes-panel { position: relative; background: var(--orange); border-radius: 24px; padding: 8vh 6vw; }
+.quotes-pin { padding: 20px; }
+.quotes-panel { position: relative; background: var(--orange); border-radius: 18px; padding: 8vh 6vw; }
 .quotes-list { display: grid; gap: 20px; justify-items: center; }
-.quotes-dots { display: none; }
+.quotes-dots, .quotes-cursor { display: none; }
 .quote-card {
   width: min(1120px, 100%); background: var(--white); color: var(--orange);
-  border: 1.5px solid var(--orange); border-radius: 26px; padding: clamp(24px, 3.4vw, 64px);
-  display: grid; grid-template-columns: 220px 1fr; gap: clamp(22px, 4.5vh, 60px) 40px; align-items: start;
+  border: 1px solid var(--orange); border-radius: 18px; padding: clamp(24px, 2.8vw, 54px);
+  display: grid; grid-template-columns: clamp(150px, 12.8vw, 250px) 1fr; gap: clamp(26px, 4.2vw, 80px) clamp(8px, .8vw, 16px); align-items: start; align-content: start;
 }
-.quote-title { grid-column: 1 / -1; text-align: center; font-family: var(--logo); font-weight: 700; font-size: clamp(30px, 3.7vw, 70px); line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
+/* short headlines sit in the middle, longer ones fill the card and read from the left */
+.quote-title {
+  grid-column: 1 / -1; justify-self: center; text-align: left;
+  font-family: var(--logo); font-weight: 600; font-stretch: 84%; font-variation-settings: "wdth" 84;
+  font-size: clamp(30px, 3.75vw, 74px); line-height: .9; letter-spacing: -.03em;
+}
 .quote-who { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.quote-pic { width: clamp(84px, 8.4vw, 160px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; display: grid; place-items: center; margin-bottom: 16px; background: #FBC9B0; font-family: var(--display); font-size: clamp(30px, 3vw, 56px); }
+.quote-pic { width: clamp(84px, 8.35vw, 162px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; display: grid; place-items: center; margin-bottom: 14px; background: #FBC9B0; font-family: var(--display); font-size: clamp(30px, 3vw, 56px); }
 .quote-pic img { width: 100%; height: 100%; object-fit: cover; }
-.quote-who strong { font-family: var(--logo); font-size: clamp(19px, 1.6vw, 30px); line-height: 1.15; }
-.quote-role { font-size: clamp(14px, 1.1vw, 20px); margin-top: 4px; }
-.quote-card blockquote { font-size: clamp(18px, 1.7vw, 32px); line-height: 1.22; }
+.quote-who strong { font-family: var(--logo); font-weight: 600; font-stretch: 84%; font-variation-settings: "wdth" 84; font-size: clamp(20px, 1.65vw, 32px); line-height: 1.15; letter-spacing: -.02em; }
+.quote-role { font-size: clamp(14px, 1.1vw, 21px); margin-top: 4px; }
+.quote-card blockquote { font-weight: 400; font-size: clamp(18px, 1.67vw, 32px); line-height: 1.2; letter-spacing: -.02em; }
 
-/* with motion on, main.js pins the panel and deals the cards on top of each other */
-.quotes.is-stacked .quotes-panel { height: calc(100vh - 4.8vh); height: calc(100svh - 4.8vh); padding: 0; overflow: hidden; }
+/* main.js switches this on: cards sit in one messy pile, click or swipe for the next */
+.quotes.is-stacked .quotes-panel { height: calc(100vh - 40px); height: calc(100svh - 40px); min-height: 520px; padding: 0; overflow: hidden; cursor: pointer; }
 .quotes.is-stacked .quotes-list { position: absolute; inset: 0; display: block; }
-.quotes.is-stacked .quote-card { position: absolute; left: 50%; top: 50%; width: min(58vw, 1300px); min-height: 47vh; align-content: center; will-change: transform; }
-.quotes.is-stacked .quotes-dots { position: absolute; right: 5%; top: 50%; translate: 0 -50%; display: flex; flex-direction: column; align-items: center; gap: 20px; }
-.quotes-dots span { width: 20px; height: 3px; border-radius: 3px; background: var(--white); opacity: .45; transition: width .3s, opacity .3s; }
-.quotes-dots .is-on { width: 48px; opacity: 1; }
+.quotes.is-stacked .quote-card { position: absolute; left: 50%; top: 50%; width: min(57.7vw, 1300px); min-height: min(48vh, 31.6vw); will-change: transform; user-select: none; }
+.quotes.is-stacked .quotes-dots { position: absolute; z-index: 60; right: 4.6%; top: 50%; translate: 0 -50%; display: flex; flex-direction: column; align-items: center; }
+.quotes-dots button { width: 36px; height: 18px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.quotes-dots button::before { content: ""; width: 14px; height: 2px; border-radius: 2px; background: var(--white); opacity: .5; transition: width .35s, opacity .35s; }
+.quotes-dots .is-on::before { width: 34px; opacity: 1; }
+.quotes-dots button:focus-visible { outline: 2px solid var(--white); border-radius: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .quotes.is-stacked .quotes-panel { cursor: none; }
+  .quotes.is-stacked .quotes-cursor {
+    position: absolute; z-index: 70; left: 0; top: 0; width: 60px; height: 60px; border-radius: 50%;
+    background: var(--black); display: grid; place-items: center; pointer-events: none;
+  }
+  .quotes-cursor svg { width: 24px; height: 24px; fill: none; stroke: var(--white); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+}
 @media (max-width: 900px) {
-  .quote-card { grid-template-columns: 1fr; padding: 28px 22px; }
-  .quote-card blockquote { text-align: center; }
+  .quotes-pin { padding: 12px; }
+  .quote-card { grid-template-columns: 1fr; padding: 28px 22px; gap: 24px; }
+  .quote-title { font-size: clamp(30px, 6.4vw, 54px); line-height: .95; }
   .quote-pic { margin-bottom: 10px; }
+  .quotes.is-stacked .quotes-panel { touch-action: pan-y; }
   .quotes.is-stacked .quote-card { width: 82%; min-height: 0; }
-  .quotes.is-stacked .quotes-dots { right: 50%; top: auto; bottom: 22px; translate: 50% 0; flex-direction: row; gap: 10px; }
+  .quotes.is-stacked .quotes-dots { right: 50%; top: auto; bottom: 18px; translate: 50% 0; flex-direction: row; }
 }
 
 @media (max-width: 900px) {
@@ -672,7 +717,7 @@ html.talk-open { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .talk[open], .talk-spiral { animation: none; }
+  .talk[open], .talk-spiral, .faq-art-ask, .faq-art-type, .faq-dot { animation: none; }
   .loader { display: none; }
   .hero-heading, .hero-pill, .walker, .cat, .projects-end-para, .projects-pill, .project-btn { opacity: 1 !important; }
 }
