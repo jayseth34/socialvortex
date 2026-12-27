@@ -681,6 +681,22 @@ function init() {
     scrollTrigger: { trigger: ".faq-list", start: "top 82%" },
   });
 
+  // Footer wordmark: sized to fill the width, stretched tall on arrival, settles as the page ends
+  const mark = document.querySelector(".footer-mark-in");
+  if (mark) {
+    const fit = () => {
+      mark.style.fontSize = "";
+      const size = parseFloat(getComputedStyle(mark).fontSize);
+      mark.style.fontSize = (size * mark.parentNode.clientWidth) / mark.offsetWidth + "px";
+    };
+    fit();
+    ScrollTrigger.addEventListener("refreshInit", fit);
+    gsap.fromTo(mark, { scaleY: 1.9 }, {
+      scaleY: 1, ease: "none",
+      scrollTrigger: { trigger: ".footer-end", start: "top bottom", end: "bottom bottom", scrub: 0.6 },
+    });
+  }
+
   // Footer CTA
   if (document.querySelector(".talk-btn-big")) gsap.from(".talk-btn-big", {
     scale: 0.4, opacity: 0, duration: 0.7, ease: "back.out(2.5)",

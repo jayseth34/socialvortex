@@ -174,7 +174,7 @@ img, svg { display: block; }
   margin-bottom: 28px; display: inline-flex; align-items: center; gap: 10px;
 }
 .eyebrow::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--orange); }
-.section-heading, .footer-heading {
+.section-heading {
   font-family: var(--display); font-weight: 400;
   font-size: 9vw; line-height: .9; color: var(--orange);
 }
@@ -462,16 +462,33 @@ img, svg { display: block; }
 }
 
 /* ================= FOOTER ================= */
-.footer { background: var(--black); color: var(--white); padding: 20vh 7vw 30px; text-align: center; }
-.footer-heading { font-size: 10vw; }
-.talk-btn-big { margin-top: 6vh; height: 64px; padding: 0 6px 0 36px; font-size: 22px; background: var(--orange); }
-.talk-btn-big .talk-btn-icon { width: 52px; height: 52px; background: var(--white); }
-.talk-btn-big .talk-btn-icon svg { stroke: var(--orange); width: 22px; height: 22px; }
-.footer-grid { margin-top: 16vh; display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; text-align: left; font-size: 16px; }
-.footer-grid a, .footer-grid p { display: block; line-height: 1.6; }
-.footer-grid a:hover { color: var(--orange); }
-.footer-label { color: var(--orange); margin-bottom: 8px; }
-.footer-bottom { margin-top: 10vh; padding-top: 20px; border-top: 1px solid #333; display: flex; justify-content: space-between; font-size: 13px; color: #999; }
+.footer { position: relative; overflow: hidden; background: var(--orange); color: var(--white); min-height: 100vh; min-height: 100svh; padding: 28px 20px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 9vh; }
+.footer-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.footer-bg path { stroke: var(--white); stroke-opacity: .075; stroke-width: 24; stroke-linecap: round; stroke-linejoin: round; }
+.footer-top { position: relative; display: grid; grid-template-columns: 1fr 22% auto; gap: 40px; font-size: clamp(17px, 1.3vw, 25px); letter-spacing: -.02em; }
+.footer-heading { font-family: var(--logo); font-weight: 600; font-stretch: 84%; font-variation-settings: "wdth" 84; font-size: clamp(44px, 4.4vw, 86px); line-height: 1; letter-spacing: -.035em; color: var(--white); }
+.footer-talk { margin-top: 26px; }
+.footer-mail { margin-top: 42px; }
+.footer-label { opacity: .7; margin-bottom: 14px; }
+.footer-top a:not(.talk-btn) { text-decoration: underline transparent; text-underline-offset: 5px; text-decoration-thickness: 1px; transition: text-decoration-color .25s; }
+.footer-top a[href]:not(.talk-btn):hover { text-decoration-color: currentColor; }
+.footer-col { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.footer-links .footer-label { margin-bottom: 4px; }
+.footer-links a { display: inline-flex; align-items: center; gap: 12px; }
+.footer-links svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s; }
+.footer-links a[href]:hover svg { transform: translate(3px, -3px); }
+.footer-note { line-height: 1.35; }
+.footer-end { position: relative; }
+.footer-copy { font-size: 13px; margin-bottom: 14px; }
+.footer-mark { line-height: .74; padding-bottom: .02em; }
+.footer-mark-in {
+  display: inline-block; white-space: nowrap; transform-origin: 0 0; will-change: transform;
+  font-family: var(--logo); font-weight: 500; font-stretch: 75%; font-variation-settings: "wdth" 75;
+  font-size: 14vw; line-height: .74; letter-spacing: -.02em; color: var(--cream);
+}
+.footer-mark-in svg { display: inline-block; width: .7em; height: .7em; margin: 0 .025em; vertical-align: baseline; overflow: visible; }
+.footer-mark-in path { fill: none; stroke: currentColor; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ================= RESPONSIVE ================= */
 @media (max-width: 900px) {
@@ -506,7 +523,15 @@ img, svg { display: block; }
   .cat-orange { left: -3vw; } .cat-tux { right: -3vw; }
   .service { grid-template-columns: 40px 1fr; }
   .service p { grid-column: 2; }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer { min-height: 0; padding: 64px var(--gutter) 22px; gap: 64px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 52px 20px; }
+  .footer-main { grid-column: 1 / -1; }
+  .footer-heading { font-size: clamp(50px, 14vw, 100px); }
+  .footer .footer-talk .talk-btn-text { display: inline; }
+  .footer .footer-talk { padding-left: 20px; }
+  .footer-mark, .footer-mark-in { line-height: .82; }
+  .footer-mark-in { font-size: 30vw; }
+  .footer-mark-in > span { display: block; }
 }
 @media (min-width: 521px) and (max-width: 900px) {
   .projects-list { grid-template-columns: 1fr 1fr !important; }
@@ -553,13 +578,6 @@ img, svg { display: block; }
   .svc-blocks { gap: 120px; }
   .svc-para { font-size: 15px; padding: 12px 18px; max-width: 290px; }
 
-  .footer { padding-top: 14vh; }
-  .footer-heading { font-size: 15vw; }
-  .footer-grid { margin-top: 10vh; gap: 28px 16px; }
-  .footer-grid > :first-child { grid-column: 1 / -1; }
-  .talk-btn-big { padding: 0 6px 0 30px; }
-  .talk-btn-big .talk-btn-text { display: inline; }
-  .footer-bottom { flex-direction: column; gap: 8px; align-items: center; }
 }
 
 /* ================= LET'S TALK SCREEN ================= */
