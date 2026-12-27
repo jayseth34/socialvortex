@@ -363,14 +363,15 @@ img, svg { display: block; }
 
 /* ================= SERVICES (scroll-drawn path) ================= */
 .services { background: var(--cream); padding: 10vh 10px 12vh; overflow: hidden; }
-.svc-body { position: relative; width: 100%; aspect-ratio: 1600 / 2400; margin-top: 4vh; }
-.svc-path { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.svc-path-mobile { display: none; }
-.svc-hole {
-  position: absolute; right: -4px; top: 0; width: 34px; height: 46px; z-index: 2;
-  background: var(--orange); border: 1.5px solid var(--black); border-radius: 50%;
-  box-shadow: 5px 2px 0 var(--black);
-}
+.svc-body { position: relative; width: 100%; aspect-ratio: 1600 / 3000; margin-top: 4vh; }
+.svc-road { --road: clamp(38px, 6.4vw, 116px); position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.svc-road path { stroke-linejoin: round; }
+.road-asphalt { stroke: #2B2A2A; stroke-width: var(--road); }
+.road-edge { stroke: var(--white); stroke-width: calc(var(--road) * .86); }
+.road-lane { stroke: #2B2A2A; stroke-width: calc(var(--road) * .80); }
+.road-dash { stroke: var(--white); stroke-width: calc(var(--road) * .06); stroke-dasharray: calc(var(--road) * .42) calc(var(--road) * .32); }
+.road-dash-done { stroke: var(--orange); stroke-width: calc(var(--road) * .1); }
+.road-driven { stroke: #fff; stroke-width: calc(var(--road) * .3); stroke-dasharray: 1000 1000; stroke-dashoffset: 1000; }
 .svc-blocks { position: absolute; inset: 0; }
 .svc-block {
   position: absolute; z-index: 3; transform: translate(-50%, -50%);
@@ -404,13 +405,14 @@ img, svg { display: block; }
 .svc-2 .svc-para, .svc-4 .svc-para, .svc-6 .svc-para { left: auto; right: 48%; rotate: 4deg; }
 
 @media (max-width: 900px) {
-  .svc-body { aspect-ratio: auto; padding: 4vh 0 6vh; }
-  .svc-path-desktop { display: none; }
-  .svc-path-mobile { display: block; }
+  .svc-body { aspect-ratio: auto; padding: 130px 0 110px; }
   .svc-blocks { position: relative; display: flex; flex-direction: column; gap: 140px; }
-  .svc-block { position: relative; left: auto !important; top: auto !important; transform: none; align-self: center; font-size: 10vw; flex-wrap: wrap; justify-content: center; }
-  .svc-para { position: static; flex-basis: 100%; margin: 14px auto 0; max-width: 300px; text-align: center; rotate: -4deg !important; }
-  .svc-hole { width: 24px; height: 32px; }
+  .svc-block { position: relative; left: auto !important; top: auto !important; transform: none; align-self: center; font-size: 10vw; display: grid; grid-template-columns: auto auto; justify-content: center; justify-items: center; }
+  .svc-word:nth-child(3), .svc-para { grid-column: 1 / -1; }
+  .svc-para { position: static; margin: 14px auto 0; max-width: 300px; text-align: center; rotate: -4deg !important; }
+  /* blocks sit on alternate sides so the road can pass them */
+  .svc-block:nth-child(odd) { margin-left: 15vw; }
+  .svc-block:nth-child(even) { margin-right: 15vw; }
 }
 
 /* ================= FAQ ================= */
@@ -519,7 +521,7 @@ img, svg { display: block; }
   .project-btn { margin-top: 3vh; }
 
   /* services: less dead air between blocks */
-  .svc-blocks { gap: 110px; }
+  .svc-blocks { gap: 120px; }
   .svc-para { font-size: 15px; padding: 12px 18px; max-width: 290px; }
 
   .faq { padding: 12vh 6vw; }

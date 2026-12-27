@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body class="is-loading">
 
@@ -227,22 +227,22 @@
       </div>
     </section>
 
-    <!-- ============ SERVICES (scroll-drawn path) ============ -->
+    <!-- ============ SERVICES (winding road) ============ -->
     <section class="services" id="services">
       <div class="projects-header">
         <p class="projects-eyebrow">OUR SERVICES</p>
         <div class="projects-heading-wrap"><h2 class="projects-heading">THIS IS OUR<br/>THING</h2></div>
       </div>
       <div class="svc-body">
-        <svg class="svc-path svc-path-desktop" viewBox="0 0 1600 2400" fill="none" aria-hidden="true">
-          <path class="svc-base" stroke="#F9C6B0" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-          <path class="svc-fill" stroke="#FF5400" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Road: main.js draws the route around the service blocks -->
+        <svg class="svc-road" fill="none" aria-hidden="true">
+          <defs><mask id="road-progress" maskUnits="userSpaceOnUse" x="-200" y="-200" width="6000" height="9000"><path class="road-driven" pathLength="1000"/></mask></defs>
+          <path class="road-asphalt"/>
+          <path class="road-edge"/>
+          <path class="road-lane"/>
+          <path class="road-dash"/>
+          <path class="road-dash road-dash-done" mask="url(#road-progress)"/>
         </svg>
-        <svg class="svc-path svc-path-mobile" viewBox="0 0 400 1600" preserveAspectRatio="none" fill="none" aria-hidden="true">
-          <path class="svc-base" stroke="#F9C6B0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-          <path class="svc-fill" stroke="#FF5400" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-        </svg>
-        <span class="svc-hole" aria-hidden="true"></span>
         <div class="svc-blocks">
           <div class="svc-block svc-1">
             <span class="svc-word">Social</span>
@@ -323,6 +323,6 @@
   <script src="assets/walkers-data.js"></script>
   <script src="assets/cats-data.js"></script>
   <script src="walkers.js"></script>
-  <script src="main.js?v=3"></script>
+  <script src="main.js?v=4"></script>
 </body>
 </html>

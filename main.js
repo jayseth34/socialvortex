@@ -467,46 +467,59 @@ function init() {
     etl.to(btn, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "back.out(2.5)" }, 0.9);
   })();
 
-  // ================= SERVICES: path fills orange on scroll, each service blooms as it is reached =================
+  // ================= SERVICES: road centre line fills orange on scroll, each service blooms as it is reached =================
   (function servicesPath() {
     const body = document.querySelector(".svc-body");
     if (!body) return;
 
-    // Smooth curve through waypoints (Catmull-Rom converted to cubic Béziers)
-    const smooth = (pts) => {
-      let d = `M${pts[0][0]} ${pts[0][1]}`;
-      for (let i = 0; i < pts.length - 1; i++) {
-        const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
-        const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
-        const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
-        d += `C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0]} ${p2[1]}`;
+    // A winding road: straight stretches between services, wide bends around the open side of each one.
+    // Measured from the layout, so it never runs through the text on any screen size.
+    const svg = body.querySelector(".svc-road");
+    const driven = svg.querySelector(".road-driven");
+    function buildRoad() {
+      const w = body.offsetWidth, h = body.offsetHeight;
+      const road = parseFloat(getComputedStyle(svg.querySelector(".road-asphalt")).strokeWidth);
+      const wrap = body.querySelector(".svc-blocks");
+      const spans = Array.from(body.querySelectorAll(".svc-block")).map((b) => {
+        // desktop blocks are centred on their top value with a transform, which offsetTop ignores
+        const abs = getComputedStyle(b).position === "absolute";
+        const top = wrap.offsetTop + b.offsetTop - (abs ? b.offsetHeight / 2 : 0);
+        const p = b.querySelector(".svc-para");
+        return { top, bottom: top + Math.max(b.offsetHeight, p.offsetTop + p.offsetHeight) };
+      });
+      const rows = [Math.max(road * 0.6, spans[0].top - road * 1.4)];
+      for (let i = 0; i < spans.length - 1; i++) rows.push((spans[i].bottom + spans[i + 1].top) / 2);
+      rows.push(Math.min(h - road * 0.6, spans[spans.length - 1].bottom + road * 1.2));
+      const edge = Math.max(road * 0.62, w * 0.07); // road centre at the outside of a bend
+      let d = `M${w + road} ${rows[0]}`;
+      for (let i = 0; i < rows.length - 1; i++) {
+        const y1 = rows[i], y2 = rows[i + 1], left = i % 2 === 0;
+        const rad = Math.min((y2 - y1) / 2, w * 0.17);
+        const out = left ? edge : w - edge, inn = left ? edge + rad : w - edge - rad, s = left ? 0 : 1;
+        d += `L${inn} ${y1}A${rad} ${rad} 0 0 ${s} ${out} ${y1 + rad}L${out} ${y2 - rad}A${rad} ${rad} 0 0 ${s} ${inn} ${y2}`;
       }
-      return d;
-    };
-    // Desktop route: swoops through each service (with a little loop after each one)
-    const desktop = [[1590, 20], [1350, 120], [1150, 330], [1260, 470], [1180, 560], [1050, 470], [800, 560], [560, 620],
-      [450, 700], [330, 820], [430, 900], [560, 860], [820, 930], [1100, 1080], [1220, 1200], [1120, 1290], [1010, 1220],
-      [760, 1330], [480, 1450], [360, 1580], [470, 1650], [560, 1580], [840, 1680], [1120, 1820], [1260, 1950], [1150, 2040],
-      [1040, 1960], [800, 2080], [520, 2200], [300, 2330], [-40, 2400]];
-    const mobile = [[420, 10], [80, 180], [330, 440], [70, 700], [330, 960], [70, 1220], [330, 1480], [-20, 1600]];
-    body.querySelectorAll(".svc-path-desktop path").forEach((p) => p.setAttribute("d", smooth(desktop)));
-    body.querySelectorAll(".svc-path-mobile path").forEach((p) => p.setAttribute("d", smooth(mobile)));
+      d += `L${rows.length % 2 === 0 ? w + road : -road} ${rows[rows.length - 1]}`;
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      svg.querySelectorAll("path").forEach((p) => p.setAttribute("d", d));
+    }
+    buildRoad();
+    ScrollTrigger.addEventListener("refresh", buildRoad);
 
-    const fills = body.querySelectorAll(".svc-fill");
-    gsap.set(fills, { drawSVG: "0%" });
-
+    const stacked = window.innerWidth <= 900;
     const blocks = gsap.utils.toArray(".svc-block", body);
     blocks.forEach((b) => {
       const icon = b.querySelector(".svc-icon");
       icon.dataset.w = icon.getBoundingClientRect().width;
-      gsap.set(icon, { width: 0, scale: 0, opacity: 0 });
+      gsap.set(icon, { scale: 0, opacity: 0 });
+      if (!stacked) gsap.set(icon, { width: 0 }); // stacked layout keeps the space, so the road stays clear of the text
       gsap.set(b.querySelector(".svc-para"), { scale: 0, opacity: 0 });
     });
 
     const tl = gsap.timeline({
       scrollTrigger: { trigger: body, start: "top 70%", end: "bottom 70%", scrub: 1.2, invalidateOnRefresh: true },
     });
-    tl.to(fills, { drawSVG: "100%", ease: "none", duration: 1 }, 0);
+    // centre line turns orange as you drive down the page
+    tl.to(driven, { strokeDashoffset: 0, ease: "none", duration: 1 }, 0);
     const n = blocks.length;
     blocks.forEach((b, i) => {
       const at = Math.max(0, (n > 1 ? i / (n - 1) : 0) * 0.92 + 0.02 - 0.04);
