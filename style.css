@@ -534,7 +534,119 @@ img, svg { display: block; }
   .footer-bottom { flex-direction: column; gap: 8px; align-items: center; }
 }
 
+/* ================= LET'S TALK SCREEN ================= */
+html.talk-open { overflow: hidden; }
+.talk {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  border: 0; padding: 18px var(--gutter) 24px; overflow: auto;
+  background: var(--orange); color: var(--white);
+}
+.talk[open] { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; animation: talk-in .55s cubic-bezier(.65,0,.35,1); }
+@keyframes talk-in { from { clip-path: circle(0 at calc(100% - 60px) 36px); } to { clip-path: circle(150% at calc(100% - 60px) 36px); } }
+.talk-top { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
+.talk-logo { font-family: var(--logo); font-size: 26px; }
+.talk-close {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 20px 0 14px;
+  border: 0; border-radius: 100px; background: var(--white); color: var(--black);
+  font: 500 15px var(--body); cursor: pointer;
+}
+.talk-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.talk-spiral { position: absolute; right: -8vw; bottom: -14vw; width: 52vw; overflow: visible; opacity: .16; animation: talk-spin 40s linear infinite; }
+.talk-spiral path { fill: none; stroke: var(--white); stroke-width: 7; stroke-linecap: round; }
+@keyframes talk-spin { to { rotate: 360deg; } }
+.talk-body { position: relative; z-index: 1; display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px 6vw; align-items: center; padding: 0 6vw; }
+.talk-title { font-family: var(--display); font-weight: 400; font-size: clamp(60px, min(8vw, 19vh), 170px); line-height: 1; white-space: nowrap; }
+.talk-title span { display: block; }
+.talk-title span:nth-child(2) { padding-left: .7em; }
+.talk-label { font-size: 15px; margin-bottom: 6px; }
+.talk-mail, .talk-text { display: block; font-size: clamp(20px, 2vw, 32px); margin-bottom: 30px; }
+.talk-text a { margin-right: 24px; }
+.talk-mail, .talk-text a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.talk-mail:hover, .talk-text a:hover { color: var(--black); }
+.talk-social { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px; }
+.talk-social a { border: 1.5px solid var(--white); border-radius: 100px; padding: 10px 22px; font-size: 15px; }
+.talk-social a[href]:hover { background: var(--white); color: var(--orange); }
+.talk :focus-visible { outline: 3px solid var(--black); outline-offset: 3px; }
+
+/* ================= PROJECT PAGES ================= */
+.page-case { background: var(--cream); }
+.case-hero { position: relative; height: 100vh; height: 100svh; min-height: 480px; overflow: hidden; }
+.case-hero-img { width: 100%; height: 100%; object-fit: cover; }
+.case-hero::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(to top, rgba(10, 10, 10, .75), rgba(10, 10, 10, 0)); }
+.case-title { position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter); bottom: 4vh; color: var(--white); text-transform: uppercase; font-size: clamp(64px, 12vw, 230px); line-height: 1; }
+.case-info { padding: 16vh var(--gutter) 10vh; }
+.case-row { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; margin-bottom: 12vh; }
+.case-label { color: var(--orange); font-size: clamp(15px, 1.2vw, 20px); line-height: 1.4; }
+.case-sample { display: inline-block; margin-top: 12px; background: var(--black); color: var(--white); border-radius: 100px; padding: 7px 16px; font-size: 14px; }
+.case-heading { font-family: var(--display); font-weight: 400; text-transform: uppercase; color: var(--orange); font-size: clamp(40px, 4.4vw, 84px); line-height: 1; margin-bottom: 22px; }
+.case-text { font-size: clamp(19px, 1.75vw, 32px); line-height: 1.35; max-width: 34em; }
+.case-tags, .caps-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.case-tags { margin-top: 36px; }
+.case-tags li { border: 1.5px solid var(--orange); color: var(--orange); border-radius: 100px; padding: 10px 22px; font-size: clamp(15px, 1.15vw, 20px); }
+.case-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 0 var(--gutter); }
+.case-gallery img { width: 100%; height: auto; aspect-ratio: 740 / 900; object-fit: cover; border-radius: 18px; }
+.more-work { padding: 18vh var(--gutter) 16vh; }
+.more-work .projects-heading { text-align: center; color: var(--orange); margin-bottom: 8vh; }
+.more-work .project-media img { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.more-work .project-card:hover img { transform: scale(1.05); }
+
+/* ================= ABOUT PAGE ================= */
+.about-hero-pill-1 { left: 53%; top: calc(110px + 6.6vw); rotate: 4deg; }
+.about-hero-pill-2 { left: 4%; top: calc(110px + 14.8vw); rotate: -5deg; }
+.page-about .work-cat { right: auto; }
+.how, .caps { padding: 16vh 7vw; }
+.how-list { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 9vh; }
+.how-num { font-family: var(--display); font-size: clamp(60px, 6vw, 110px); line-height: 1; color: var(--orange); }
+.how-list h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(28px, 2.4vw, 44px); line-height: 1.1; margin: 18px 0 12px; }
+.how-list p { font-size: clamp(17px, 1.3vw, 22px); line-height: 1.35; max-width: 24em; }
+.rule {
+  position: sticky; top: 0; min-height: 100vh; min-height: 100svh; padding: 100px 7vw 8vh;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
+}
+.rule h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(54px, 10.5vw, 200px); line-height: 1; max-width: 9em; text-wrap: balance; }
+.rule-label { font-size: clamp(16px, 1.3vw, 22px); }
+.rule-text { font-size: clamp(18px, 1.7vw, 30px); line-height: 1.3; max-width: 26em; align-self: flex-end; }
+.rule-1 { background: var(--orange); color: var(--white); }
+.rule-2 { background: var(--black); color: var(--orange); }
+.rule-3 { background: var(--pink); color: var(--orange); }
+.rule-4 { background: #F2C14E; color: var(--black); }
+.caps-list { margin-top: 8vh; gap: 12px; }
+.caps-list li { background: var(--white); border-radius: 100px; padding: 14px 30px; font-size: clamp(18px, 2.1vw, 38px); transition: background .25s, color .25s, rotate .25s; }
+.caps-list li:hover { background: var(--orange); color: var(--white); rotate: -2deg; }
+
+/* ================= TESTIMONIALS ================= */
+.quotes { background: var(--cream); padding: 14vh 7vw 0; }
+.quotes-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 7vh; }
+.quote-card { background: var(--white); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+.quote-card blockquote { font-size: clamp(19px, 1.6vw, 26px); line-height: 1.3; }
+.quote-card strong, .quote-card span { display: block; font-size: 16px; }
+.quote-card span { color: #6b625d; }
+
+@media (max-width: 900px) {
+  .talk-body { grid-template-columns: 1fr; padding: 0; }
+  .talk-title { font-size: clamp(56px, 18vw, 130px); }
+  .talk-spiral { width: 110vw; right: -40vw; bottom: -20vw; }
+  .talk-mail, .talk-text { margin-bottom: 20px; }
+  .case-row { grid-template-columns: 1fr; margin-bottom: 8vh; }
+  .case-info { padding: 10vh var(--gutter) 4vh; }
+  .how-list { grid-template-columns: 1fr; }
+  .how, .caps { padding: 12vh 6vw; }
+  .rule { padding: 100px 6vw 6vh; }
+  .rule h2 { font-size: clamp(54px, 15vw, 130px); }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  .work-hero-para { right: 6vw; left: 40vw; bottom: 32vh; }
+}
+@media (max-width: 600px) {
+  .about-hero-pill-1 { left: auto; right: 4vw; top: calc(110px + 9vw); }
+  .about-hero-pill-2 { left: 4vw; top: calc(110px + 31vw); }
+  .how .section-heading, .caps .section-heading { font-size: 15vw; }
+  .page-about .work-hero-para { bottom: 28vh; }
+  .case-gallery { gap: 10px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .talk[open], .talk-spiral { animation: none; }
   .loader { display: none; }
   .hero-heading, .hero-pill, .walker, .cat, .projects-end-para, .projects-pill, .project-btn { opacity: 1 !important; }
 }
